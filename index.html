@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="[CHICHEK ASLANLI]">
+  <title>Home — Moss &amp; Making</title>
+  <link rel="icon" href="assets/images/mushroom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="forest-entry-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <p class="forest-entry-hint" id="forest-entry-hint">A little door in the woods <span>Knock to come inside</span></p>
+  <aside class="forest-score-widget" id="forest-score-widget" aria-label="Mushroom basket score">
+    <span class="forest-score-icon" aria-hidden="true">🧺</span>
+    <span class="forest-score-copy">
+      <span class="forest-score-label">BASKET SCORE</span>
+      <strong><span id="forest-basket-score">0</span><small> pts</small></strong>
+      <span class="forest-score-count"><span id="forest-picked-count">0</span> picked · tap mushrooms</span>
+    </span>
+    <span class="sr-only" id="forest-game-status" aria-live="polite">Tap a forest mushroom to help her collect it.</span>
+  </aside>
+  <button class="forest-door" id="forest-door" type="button" aria-label="Knock on the mushroom house door" aria-describedby="forest-entry-hint" hidden></button>
+  <p class="sr-only" id="forest-gate-status" aria-live="polite"></p>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="wordmark" href="index.html"><img src="assets/images/mushroom.svg" alt="" width="28" height="28"><span>Moss <i>&amp;</i> Making</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span></button>
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="forest.html">Mushroom Forest <span class="nav-spark" aria-hidden="true">✳</span></a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> SHORT BIO</p>
+        <h1>Ideas worth<br>following <em>further.</em></h1>
+        <p class="hero-intro">[PRINCIPLES OF INFORMATION SYSTEMS YOUR TEXT HERE]</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="about.html">Read my story <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="projects.html">See what I’m building <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-note">[PRINCIPLES OF INFORMATION SYSTEMS]</p>
+      </div>
+      <figure class="profile-photo" aria-label="Profile photo">
+        <img src="assets/images/brown.png" alt="[INSERT YOUR TEXT HERE]">
+        <div class="profile-placeholder" aria-hidden="true"><span class="profile-placeholder-mark">✳</span><span>Add your portrait</span><code>assets/images/brown.png</code></div>
+        <figcaption class="art-caption">a face behind the ideas</figcaption>
+      </figure>
+    </section>
+    <section class="intro-band">
+      <div class="wrap intro-grid">
+        <p class="eyebrow">HOW I LIKE TO WORK</p>
+        <p class="intro-quote">Start with a question. Make something you can <em>learn from.</em></p>
+        <p class="intro-aside">[PRINCIPLES OF INFORMATION SYSTEMS  YOUR TEXT HERE]</p>
+      </div>
+    </section>
+    <section class="wrap home-cards" aria-labelledby="start-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">TAKE A LOOK AROUND</p><h2 id="start-heading">A few ways to get to know me.</h2></div>
+        <span class="heading-mark" aria-hidden="true">✳</span>
+      </div>
+      <div class="card-grid">
+        <a class="path-card" href="about.html"><span class="card-index">01 / ABOUT</span><span class="card-icon" aria-hidden="true">☾</span><h3>Where I’m coming from</h3><p>My background, what I’m studying, and the experiences that shape my interests.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+        <a class="path-card" href="projects.html"><span class="card-index">02 / PROJECTS</span><span class="card-icon" aria-hidden="true">⌁</span><h3>What I’m building</h3><p>Selected experiments and projects, with notes on what I learned along the way.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+        <a class="path-card path-card-feature" href="forest.html"><span class="card-index">03 / FOREST SIDE QUEST</span><span class="card-icon" aria-hidden="true">✳</span><h3>Take a forest side quest</h3><p>Wander through the animated mushroom forest and collect a few glowing spores.</p><span class="card-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a class="footer-mark" href="index.html">Moss <i>&amp;</i> Making</a><p>Made with curiosity <span aria-hidden="true">✳</span> SITE 1101</p><a class="github-link" href="https://github.com/futuretheoreticalphysicist/futuretheoreticalphysicist.github.io" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.63c.55.1.76-.24.76-.53v-2.03c-3.1.68-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.37 4.12 1.69.1-.73.4-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.97.71.78 1.14 1.78 1.14 3 0 4.29-2.62 5.24-5.11 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </footer>
+</body>
+</html>

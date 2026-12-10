@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Collect glowing spores in a tiny interactive mushroom forest.">
+  <title>Mushroom Forest — Moss &amp; Making</title>
+  <link rel="icon" href="assets/images/mushroom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/forest.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><nav class="nav-shell" aria-label="Main navigation">
+    <a class="wordmark" href="index.html"><img src="assets/images/mushroom.svg" alt="" width="28" height="28"><span>Moss <i>&amp;</i> Making</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Toggle navigation</span><span></span><span></span></button>
+    <ul class="nav-links" id="primary-nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="forest.html" aria-current="page">Mushroom Forest <span class="nav-spark" aria-hidden="true">✳</span></a></li></ul>
+  </nav></header>
+  <main id="main" class="page-main forest-page">
+    <section class="page-hero wrap">
+      <p class="eyebrow"><span class="status-dot"></span> A TINY SIDE QUEST</p>
+      <h1>Welcome to the <em>mushroom forest.</em></h1>
+      <p class="page-lede">The forest is quiet tonight. Gather a few glowing spores before they fade.</p>
+    </section>
+    <section class="wrap game-section">
+      <div class="game-topline"><div><p class="eyebrow">YOUR LITTLE PATCH OF FOREST</p><p class="game-instructions">Tap or click the glowing mushrooms to collect spores.</p></div><div class="game-stats"><div><span class="stat-label">SPORES</span><strong id="score">00</strong></div><div><span class="stat-label">TIME</span><strong><span id="time">30</span><span class="stat-unit">s</span></strong></div></div></div>
+      <div class="game-field" id="game-field" aria-label="Mushroom collecting game. Start the game, then click glowing mushrooms to collect spores.">
+        <div class="field-moon" aria-hidden="true"></div><span class="field-star star-a" aria-hidden="true">✦</span><span class="field-star star-b" aria-hidden="true">·</span><span class="field-star star-c" aria-hidden="true">✳</span>
+        <div class="field-hill hill-back" aria-hidden="true"></div><div class="field-hill hill-front" aria-hidden="true"></div>
+        <div class="mushroom-patch" id="mushroom-patch"></div>
+        <div class="game-overlay" id="game-overlay"><div class="overlay-card"><span class="overlay-icon" aria-hidden="true">✳</span><p class="eyebrow">READY WHEN YOU ARE</p><h2 id="overlay-title">A little moonlight magic.</h2><p id="overlay-text">Collect as many glowing spores as you can in 30 seconds.</p><button class="button button-primary" id="start-game" type="button">Start wandering <span aria-hidden="true">→</span></button></div></div>
+      </div>
+      <p class="game-status" id="game-status" aria-live="polite">A quiet night in the forest.</p>
+      <p class="game-footnote">No rush. Just a little moment of play.</p>
+    </section>
+    <section class="wrap forest-note"><span class="note-symbol" aria-hidden="true">☾</span><p><strong>What’s a spore?</strong> In this tiny game, it’s just a glowing bit of forest magic. Click the mushrooms to see how many you can find before time runs out.</p></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-mark" href="index.html">Moss <i>&amp;</i> Making</a><p>Made with curiosity <span aria-hidden="true">✳</span> SITE 1101</p><a class="github-link" href="https://github.com/futuretheoreticalphysicist/futuretheoreticalphysicist.github.io" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.63c.55.1.76-.24.76-.53v-2.03c-3.1.68-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.37 4.12 1.69.1-.73.4-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.29-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.97.71.78 1.14 1.78 1.14 3 0 4.29-2.62 5.24-5.11 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span><span class="sr-only"> (opens in a new tab)</span></a></div></footer>
+</body>
+</html>

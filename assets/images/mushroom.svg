@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Red spotted mushroom">
+  <path d="m19 27 3-2h6l3 18c.2 1.4-.8 2.5-2.2 2.5h-11c-1.4 0-2.4-1.2-2.2-2.6L19 27Z" fill="#e6ddc4" stroke="#17201f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>
+  <path d="M5 26C5 14.8 13.5 5.8 24 5.8S43 14.8 43 26c0 2-1.6 3.6-3.6 3.6H8.6C6.6 29.6 5 28 5 26Z" fill="#b83243" stroke="#17201f" stroke-linejoin="round" stroke-width="2.4"/>
+  <path d="M11 23q4-11 13-13m-11 18q10 3 22 0" fill="none" stroke="#ef9a78" stroke-linecap="round" stroke-width="1.2" opacity=".8"/>
+  <circle cx="17" cy="18" r="2.1" fill="#fff1df" stroke="#6b3037" stroke-width=".6"/>
+  <circle cx="29" cy="13" r="1.7" fill="#fff1df" stroke="#6b3037" stroke-width=".6"/>
+  <circle cx="34" cy="23" r="2.1" fill="#fff1df" stroke="#6b3037" stroke-width=".6"/>
+</svg>
