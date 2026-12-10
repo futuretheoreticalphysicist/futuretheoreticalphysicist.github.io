@@ -24,25 +24,31 @@
     </section>
     <section class="wrap project-list" aria-label="Selected projects">
       <article class="project-card">
-        <figure class="project-visual">
-          <img class="project-screenshot" src="assets/project1.png" alt="Screenshot of Project 1">
+        <figure class="project-visual project-visual-gallery">
           <div class="project-art project-art-one" aria-hidden="true"><span class="project-art-mark">01</span><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-center">✳</span></div>
+          <div class="project-photo-pair">
+            <img class="project-screenshot" src="assets/images/project1-breadboard.jpeg" alt="Hands wiring a small circuit on a breadboard">
+            <img class="project-screenshot" src="assets/images/project1-team.jpeg" alt="Students collaborating on a breadboard circuit">
+          </div>
         </figure>
-        <div class="project-copy"><p class="eyebrow">PROJECT 01</p><h2>Project 1</h2><p>[INSERT YOUR TEXT HERE]</p><ul class="tag-list"><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li></ul><button class="button button-primary watch-video" type="button" data-video-src="assets/project1.mp4" data-video-title="Project 1">Watch Video <span aria-hidden="true">▶</span></button></div>
+        <div class="project-copy"><p class="eyebrow">PROJECT 01</p><h2>Project 1</h2><p>[INSERT YOUR TEXT HERE]</p><ul class="tag-list"><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li></ul><button class="button button-primary watch-video" type="button" data-youtube-id="kT6-0Wp2Jak" data-video-title="Project 1">Watch Video <span aria-hidden="true">▶</span></button></div>
       </article>
       <article class="project-card project-card-reverse">
         <figure class="project-visual">
           <img class="project-screenshot" src="assets/project2.png" alt="Screenshot of Project 2: Hour of Code">
           <div class="project-art project-art-two" aria-hidden="true"><span class="project-art-mark">02</span><span class="moon-shape"></span><span class="star star-one">✦</span><span class="star star-two">✳</span><span class="star star-three">·</span></div>
         </figure>
-        <div class="project-copy"><p class="eyebrow">CODING · HOUR OF CODE</p><h2>Project 2: Hour of Code</h2><p>[INSERT YOUR TEXT HERE]</p><ul class="tag-list"><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li></ul><button class="button button-primary watch-video" type="button" data-video-src="assets/project2.mp4" data-video-title="Project 2: Hour of Code">Watch Video <span aria-hidden="true">▶</span></button></div>
+        <div class="project-copy"><p class="eyebrow">CODING · HOUR OF CODE</p><h2>Project 2: Hour of Code</h2><p>[INSERT YOUR TEXT HERE]</p><ul class="tag-list"><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li></ul><button class="button button-primary watch-video" type="button" data-youtube-id="gRqgyFZ3UbI" data-video-title="Project 2: Hour of Code">Watch Video <span aria-hidden="true">▶</span></button></div>
       </article>
       <article class="project-card">
-        <figure class="project-visual">
-          <img class="project-screenshot" src="assets/project3.png" alt="Screenshot of Project 3: Robotics">
+        <figure class="project-visual project-visual-gallery">
           <div class="project-art project-art-three" aria-hidden="true"><span class="project-art-mark">03</span><span class="stack stack-back"></span><span class="stack stack-mid"></span><span class="stack stack-front">ideas<br>in progress</span></div>
+          <div class="project-photo-pair">
+            <img class="project-screenshot" src="assets/images/project3-robot-path.jpeg" alt="Students guiding a small robot along a taped floor path">
+            <img class="project-screenshot" src="assets/images/project3-robotics-team.jpeg" alt="Students collaborating around a small robotics kit">
+          </div>
         </figure>
-        <div class="project-copy"><p class="eyebrow">BUILD · EXPERIMENT · LEARN</p><h2>Project 3: Robotics</h2><p>[INSERT YOUR TEXT HERE]</p><ul class="tag-list"><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li></ul><button class="button button-primary watch-video" type="button" data-video-src="assets/project3.mp4" data-video-title="Project 3: Robotics">Watch Video <span aria-hidden="true">▶</span></button></div>
+        <div class="project-copy"><p class="eyebrow">BUILD · EXPERIMENT · LEARN</p><h2>Project 3: Robotics</h2><p>[INSERT YOUR TEXT HERE]</p><ul class="tag-list"><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li><li>[INSERT YOUR TEXT HERE]</li></ul><button class="button button-primary watch-video" type="button" data-youtube-id="H1H8ieoKyw8" data-video-title="Project 3: Robotics">Watch Video <span aria-hidden="true">▶</span></button></div>
       </article>
     </section>
     <dialog class="video-modal" id="project-video-modal" aria-labelledby="video-modal-title">
@@ -50,7 +56,7 @@
         <button class="button button-primary video-modal-close" type="button" aria-label="Close video">×</button>
         <p class="eyebrow">PROJECT FILM</p>
         <h2 id="video-modal-title">Project video</h2>
-        <video id="project-video" controls playsinline preload="metadata" aria-label="Project video player"></video>
+        <iframe id="project-video" title="Project video player" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <p class="video-modal-status" id="video-modal-status" aria-live="polite"></p>
       </div>
     </dialog>

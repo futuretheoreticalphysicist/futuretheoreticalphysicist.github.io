@@ -466,10 +466,26 @@ button:focus-visible,
 .resume-card-header > p:not(.eyebrow) { margin: 0 0 17px; color: #775d68; font-size: 13px; }
 .resume-progress-copy { display: flex; justify-content: space-between; gap: 15px; color: #805268; font-family: var(--mono); font-size: 10px; text-transform: uppercase; }
 .resume-progress-copy strong { color: #a74d70; font-size: 13px; }
-#resume-progress { display: block; width: 100%; height: 12px; margin-top: 7px; overflow: hidden; appearance: none; border: 1px solid #e8b9ca; border-radius: 20px; background: #f7dce5; accent-color: #d87598; }
-#resume-progress::-webkit-progress-bar { border-radius: 20px; background: #f7dce5; }
-#resume-progress::-webkit-progress-value { border-radius: 20px; background: linear-gradient(90deg, #f4abc4, #c86688); }
-#resume-progress::-moz-progress-bar { border-radius: 20px; background: linear-gradient(90deg, #f4abc4, #c86688); }
+#quiz-progress { display: block; width: 100%; height: 12px; margin-top: 7px; overflow: hidden; appearance: none; border: 1px solid #e8b9ca; border-radius: 20px; background: #f7dce5; accent-color: #d87598; }
+#quiz-progress::-webkit-progress-bar { border-radius: 20px; background: #f7dce5; }
+#quiz-progress::-webkit-progress-value { border-radius: 20px; background: linear-gradient(90deg, #f4abc4, #c86688); }
+#quiz-progress::-moz-progress-bar { border-radius: 20px; background: linear-gradient(90deg, #f4abc4, #c86688); }
+.quiz-question { min-width: 0; margin: 20px 0 0; padding: 14px; border: 1px solid #edc7d5; border-radius: 12px; background: rgba(255,255,255,.62); }
+.quiz-question legend { max-width: 100%; padding: 0 7px; color: #583646; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.quiz-answers { display: grid; gap: 9px; }
+.quiz-option { display: flex; min-height: 44px; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #e8c5d1; border-radius: 9px; background: #fffafc; color: #583646; cursor: pointer; font-size: 13px; line-height: 1.55; }
+.quiz-option:hover { border-color: #c87896; background: #fff1f6; }
+.quiz-option:focus-within { outline: 3px solid #b75f81; outline-offset: 2px; }
+.quiz-option input { width: 17px; height: 17px; flex: 0 0 auto; margin: 0; accent-color: #a74d70; }
+.quiz-option.is-correct { border-color: #467a55; background: #edf8ef; color: #254c31; }
+.quiz-option.is-incorrect { border-color: #a94e57; background: #fff0ef; color: #702b31; }
+.quiz-feedback { min-height: 22px; margin: 12px 0; color: #684353; font-size: 12px; line-height: 1.6; }
+.quiz-result { padding-top: 22px; text-align: center; }
+.quiz-result h3 { margin: 0 0 8px; color: #583646; font-family: var(--serif); font-size: 25px; }
+.quiz-result p { margin: 0 0 18px; color: #775d68; font-size: 13px; line-height: 1.7; }
+.quiz-result[hidden] { display: none; }
+.quiz-panel[hidden] { display: none; }
+.quiz-panel > button:disabled { cursor: not-allowed; filter: grayscale(.3); opacity: .65; transform: none; }
 .resume-quests { display: grid; gap: 11px; margin-top: 17px; }
 .resume-quest { overflow: hidden; border: 1px solid #edc7d5; border-radius: 12px; background: rgba(255,255,255,.68); }
 .resume-quest summary { display: flex; min-height: 51px; align-items: center; gap: 12px; padding: 8px 15px; border: 0; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 700; list-style: none; }
@@ -507,10 +523,13 @@ button:focus-visible,
   .button,.text-link,.nav-links a,.nav-toggle,.github-link,.resume-quest summary,button,.path-card { transition-duration: .01ms !important; }
 }
 .project-visual { position: relative; min-height: 270px; margin: 0; overflow: hidden; aspect-ratio: 16 / 10; border: 2px solid var(--lace-light); outline: 1px dashed var(--lace-stitch); outline-offset: 3px; background: #182920; box-shadow: 0 5px 0 var(--lace-shadow); }
+.project-visual-gallery { min-height: 0; aspect-ratio: 8 / 3; }
 .project-card-reverse .project-visual { order: 2; }
 .project-visual .project-art { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; min-height: 0; border: 0; box-shadow: none; }
 .project-visual .project-art.is-hidden { display: none; }
 .project-screenshot { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project-photo-pair { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 7px; }
+.project-photo-pair .project-screenshot { position: relative; inset: auto; width: 100%; height: 100%; min-width: 0; border: 1px solid rgba(255,235,243,.7); border-radius: 8px; object-fit: cover; }
 .project-screenshot.is-unavailable { display: none; }
 .watch-video { margin-top: 21px; }
 .video-modal { position: fixed; inset: 0; width: min(900px, calc(100% - 32px)); max-width: none; max-height: min(90vh, 760px); margin: auto; overflow: auto; padding: 0; border: 2px solid #f7dce5; border-radius: 20px; outline: 1px dashed var(--lace-stitch); outline-offset: -7px; background: linear-gradient(150deg, #102522, #172b27 72%, #261e27); box-shadow: 0 24px 80px rgba(0,0,0,.62), 0 7px 0 rgba(185,110,137,.8); color: var(--ink); }
@@ -520,12 +539,13 @@ button:focus-visible,
 .video-modal-content > .eyebrow { color: var(--lace-pink); }
 .video-modal-content h2 { margin: 8px 55px 20px 0; font-size: clamp(25px, 4vw, 36px); }
 .video-modal-close { position: absolute; top: 20px; right: 20px; display: grid; width: 42px; min-height: 42px; place-items: center; padding: 0; border-radius: 50%; font-size: 24px; line-height: 1; }
-#project-video { display: block; width: 100%; max-height: 68vh; aspect-ratio: 16 / 9; border: 1px solid rgba(255,235,243,.58); border-radius: 12px; background: #080e10; object-fit: contain; }
+#project-video { display: block; width: 100%; max-height: 68vh; aspect-ratio: 16 / 9; border: 1px solid rgba(255,235,243,.58); border-radius: 12px; background: #080e10; }
 .video-modal-status { min-height: 20px; margin: 12px 0 0; color: #e8bfd0; font-size: 12px; }
 @keyframes modal-arrive { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (max-width: 760px) {
   .project-card-reverse .project-visual { order: 0; }
   .project-visual { min-height: 235px; }
+  .project-visual-gallery { min-height: 0; }
   .video-modal-content { padding: 54px 18px 22px; }
   .video-modal-close { top: 12px; right: 12px; }
   #project-video { max-height: 62vh; }

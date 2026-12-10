@@ -1532,42 +1532,143 @@ if (profileImage) {
   }
 }
 
-const resumeQuests = Array.from(document.querySelectorAll('[data-resume-quest]'));
-const resumeProgress = document.querySelector('#resume-progress');
-const resumeBadgeCount = document.querySelector('#resume-badge-count');
-const resumeProgressLabel = document.querySelector('#resume-progress-label');
-const resumeComplete = document.querySelector('#resume-complete');
+const quizPanel = document.querySelector('#quiz-panel');
+const quizPrompt = document.querySelector('#quiz-prompt');
+const quizAnswers = document.querySelector('#quiz-answers');
+const quizFeedback = document.querySelector('#quiz-feedback');
+const quizProgress = document.querySelector('#quiz-progress');
+const quizProgressLabel = document.querySelector('#quiz-progress-label');
+const quizScore = document.querySelector('#quiz-score');
+const quizAction = document.querySelector('#quiz-action');
+const quizResult = document.querySelector('#quiz-result');
+const quizResultTitle = document.querySelector('#quiz-result-title');
+const quizResultCopy = document.querySelector('#quiz-result-copy');
+const quizRestart = document.querySelector('#quiz-restart');
 
-if (resumeQuests.length && resumeProgress && resumeBadgeCount && resumeProgressLabel && resumeComplete) {
-  const collectedQuests = new Set();
-  const updateResumeProgress = () => {
-    resumeQuests.forEach((quest) => {
-      const badge = quest.querySelector('.quest-badge');
-      if (badge) badge.textContent = collectedQuests.has(quest) ? '✓' : '✳';
+if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizProgress instanceof HTMLProgressElement &&
+    quizProgressLabel && quizScore && quizAction instanceof HTMLButtonElement && quizResult &&
+    quizResultTitle && quizResultCopy && quizRestart instanceof HTMLButtonElement) {
+  const questions = [
+    {
+      prompt: 'What is Chichak studying in the first year?',
+      answers: ['Physics', 'Electrical and Electronics Engineering', 'Architecture', 'Literature'],
+      correct: 1
+    },
+    {
+      prompt: 'What was Chichak’s state exam score?',
+      answers: ['639.1', '603.9', '693.1', '631.9'],
+      correct: 0
+    },
+    {
+      prompt: 'Which creative activity has Chichak loved since childhood?',
+      answers: ['Composing film scores', 'Writing novels', 'Drawing from imagination and references', 'Making animations'],
+      correct: 2
+    },
+    {
+      prompt: 'What is Chichak’s plan after completing an EEE bachelor’s degree?',
+      answers: ['Study physics and work toward a PhD', 'Switch to filmmaking', 'Become a literature professor', 'Stop studying'],
+      correct: 0
+    }
+  ];
+
+  let questionIndex = 0;
+  let correctAnswers = 0;
+  let answered = false;
+
+  const renderQuestion = () => {
+    const question = questions[questionIndex];
+    quizPrompt.textContent = question.prompt;
+    quizAnswers.replaceChildren();
+    question.answers.forEach((answer, answerIndex) => {
+      const label = document.createElement('label');
+      label.className = 'quiz-option';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'about-quiz-answer';
+      input.value = String(answerIndex);
+      label.append(input, document.createTextNode(answer));
+      quizAnswers.append(label);
     });
-    resumeProgress.value = collectedQuests.size;
-    resumeProgress.textContent = `${collectedQuests.size} of ${resumeQuests.length} badges collected`;
-    resumeBadgeCount.textContent = String(collectedQuests.size);
-    resumeProgressLabel.textContent = collectedQuests.size === resumeQuests.length
-      ? 'All badges collected!'
-      : `${collectedQuests.size} of ${resumeQuests.length} badges collected`;
-    resumeComplete.textContent = collectedQuests.size === resumeQuests.length
-      ? 'Quest complete! You found every resume badge.'
-      : '';
+    quizFeedback.textContent = '';
+    quizAction.disabled = true;
+    quizAction.textContent = 'Check answer';
+    quizProgressLabel.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+    quizProgress.value = questionIndex;
+    quizProgress.textContent = `${questionIndex} of ${questions.length} questions answered`;
+    answered = false;
   };
 
-  resumeQuests.forEach((quest) => {
-    quest.addEventListener('toggle', () => {
-      if (quest.open) collectedQuests.add(quest);
-      updateResumeProgress();
-    });
+  quizAnswers.addEventListener('change', () => {
+    if (!answered) quizAction.disabled = false;
   });
+
+  quizAction.addEventListener('click', () => {
+    if (!answered) {
+      const selected = quizAnswers.querySelector('input:checked');
+      if (!(selected instanceof HTMLInputElement)) return;
+
+      const selectedIndex = Number(selected.value);
+      const question = questions[questionIndex];
+      const isCorrect = selectedIndex === question.correct;
+      if (isCorrect) correctAnswers += 1;
+      quizScore.textContent = String(correctAnswers);
+      quizProgress.value = questionIndex + 1;
+      quizProgress.textContent = `${questionIndex + 1} of ${questions.length} questions answered`;
+      quizAnswers.querySelectorAll('input').forEach((input) => {
+        input.disabled = true;
+      });
+      const selectedOption = selected.closest('.quiz-option');
+      if (selectedOption) selectedOption.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
+      if (!isCorrect) {
+        const correctOption = quizAnswers.querySelectorAll('.quiz-option')[question.correct];
+        if (correctOption) correctOption.classList.add('is-correct');
+      }
+      quizFeedback.textContent = isCorrect
+        ? 'That’s right!'
+        : `Not quite — the answer is “${question.answers[question.correct]}.”`;
+      quizAction.textContent = questionIndex === questions.length - 1
+        ? 'See my score'
+        : 'Next question';
+      answered = true;
+      return;
+    }
+
+    if (questionIndex < questions.length - 1) {
+      questionIndex += 1;
+      renderQuestion();
+      return;
+    }
+
+    quizPanel.hidden = true;
+    quizResult.hidden = false;
+    quizProgress.value = questions.length;
+    quizProgress.textContent = `${questions.length} of ${questions.length} questions answered`;
+    quizProgressLabel.textContent = 'Quiz complete!';
+    quizResultTitle.textContent = correctAnswers === questions.length
+      ? 'A perfect score!'
+      : 'Thanks for playing!';
+    quizResultCopy.textContent = `You got ${correctAnswers} out of ${questions.length} correct. Thanks for getting to know me — there’s always more to discover about physics, drawing, and everything in between.`;
+    quizRestart.focus();
+  });
+
+  quizRestart.addEventListener('click', () => {
+    questionIndex = 0;
+    correctAnswers = 0;
+    quizScore.textContent = '0';
+    quizResult.hidden = true;
+    quizPanel.hidden = false;
+    renderQuestion();
+    quizPrompt.focus();
+  });
+
+  renderQuestion();
 }
 
 const projectScreenshots = Array.from(document.querySelectorAll('.project-screenshot'));
 
 projectScreenshots.forEach((screenshot) => {
-  const fallbackArtwork = screenshot.nextElementSibling;
+  const projectVisual = screenshot.closest('.project-visual');
+  const fallbackArtwork = projectVisual ? projectVisual.querySelector('.project-art') : null;
   const useFallback = () => {
     screenshot.classList.add('is-unavailable');
   };
@@ -1594,42 +1695,25 @@ const videoModalStatus = document.querySelector('#video-modal-status');
 const videoModalClose = document.querySelector('.video-modal-close');
 const videoButtons = Array.from(document.querySelectorAll('.watch-video'));
 
-if (videoModal instanceof HTMLDialogElement && projectVideo instanceof HTMLVideoElement &&
+if (videoModal instanceof HTMLDialogElement && projectVideo instanceof HTMLIFrameElement &&
     videoModalTitle && videoModalStatus && videoModalClose && videoButtons.length) {
   let videoTrigger = null;
 
   videoButtons.forEach((button) => {
     button.addEventListener('click', () => {
       if (videoModal.open) return;
-      const source = button.getAttribute('data-video-src');
+      const videoId = button.getAttribute('data-youtube-id');
       const title = button.getAttribute('data-video-title');
-      if (!source || !title) return;
+      if (!videoId || !title) return;
 
       videoTrigger = button;
       videoModalTitle.textContent = title;
-      videoModalStatus.textContent = 'Loading the local project video…';
-      projectVideo.src = source;
+      videoModalStatus.textContent = 'If playback does not start automatically, use the player controls.';
       videoModal.showModal();
-      projectVideo.load();
-      const playback = projectVideo.play();
-      if (playback && typeof playback.catch === 'function') {
-        playback.catch(() => {
-          if (videoModal.open) {
-            videoModalStatus.textContent = `Playback could not start. Check that ${source} exists and uses a supported video format.`;
-          }
-        });
-      }
+      projectVideo.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
     });
   });
 
-  projectVideo.addEventListener('playing', () => {
-    videoModalStatus.textContent = 'Playing.';
-  });
-  projectVideo.addEventListener('error', () => {
-    if (videoModal.open) {
-      videoModalStatus.textContent = `Could not load ${projectVideo.getAttribute('src')}. Add the local video file to the assets folder.`;
-    }
-  });
   videoModalClose.addEventListener('click', () => {
     if (videoModal.open) videoModal.close();
   });
@@ -1643,10 +1727,7 @@ if (videoModal instanceof HTMLDialogElement && projectVideo instanceof HTMLVideo
     if (event.target === videoModal) videoModal.close();
   });
   videoModal.addEventListener('close', () => {
-    projectVideo.pause();
-    if (Number.isFinite(projectVideo.duration)) projectVideo.currentTime = 0;
     projectVideo.removeAttribute('src');
-    projectVideo.load();
     videoModalStatus.textContent = '';
     if (videoTrigger && videoTrigger.isConnected) videoTrigger.focus();
     videoTrigger = null;
