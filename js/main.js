@@ -5,100 +5,126 @@ function getForestAudioContext() {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return null;
   if (!window.forestAudioContext) window.forestAudioContext = new AudioContextClass();
-  if (window.forestAudioContext.state === 'suspended') window.forestAudioContext.resume();
   return window.forestAudioContext;
 }
 
-function playWoodenKnock() {
+function resumeForestAudioContext() {
   const audioContext = getForestAudioContext();
-  if (!audioContext) return;
-  [0, 0.15, 0.32].forEach((delay, index) => {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const start = audioContext.currentTime + delay;
-    oscillator.type = 'triangle';
-    oscillator.frequency.setValueAtTime(index === 2 ? 130 : 150, start);
-    oscillator.frequency.exponentialRampToValueAtTime(72, start + 0.09);
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.16, start + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.1);
-    oscillator.connect(gain).connect(audioContext.destination);
-    oscillator.start(start);
-    oscillator.stop(start + 0.11);
+  if (!audioContext) return Promise.resolve(null);
+  try {
+    return audioContext.resume().then(() => audioContext).catch((error) => {
+      console.error('Unable to resume the forest audio context.', error);
+      return null;
+    });
+  } catch (error) {
+    console.error('Unable to resume the forest audio context.', error);
+    return Promise.resolve(null);
+  }
+}
+
+function scheduleForestSound(schedule, audioReady) {
+  (audioReady || resumeForestAudioContext()).then((audioContext) => {
+    if (!audioContext) return;
+    if (audioContext.state !== 'running') {
+      console.error('The forest audio context did not enter the running state.');
+      return;
+    }
+    schedule(audioContext);
+  }).catch((error) => {
+    console.error('Unable to schedule a forest sound.', error);
   });
 }
 
-function playMushroomPickup() {
-  const audioContext = getForestAudioContext();
-  if (!audioContext) return;
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const start = audioContext.currentTime;
-  oscillator.type = 'sine';
-  oscillator.frequency.setValueAtTime(640, start);
-  oscillator.frequency.exponentialRampToValueAtTime(980, start + 0.09);
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(0.12, start + 0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
-  oscillator.connect(gain).connect(audioContext.destination);
-  oscillator.start(start);
-  oscillator.stop(start + 0.17);
+function playWoodenKnock(audioReady) {
+  scheduleForestSound((audioContext) => {
+    [0, 0.15, 0.32].forEach((delay, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = audioContext.currentTime + delay;
+      oscillator.type = 'triangle';
+      oscillator.frequency.setValueAtTime(index === 2 ? 130 : 150, start);
+      oscillator.frequency.exponentialRampToValueAtTime(72, start + 0.09);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.1);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.11);
+    });
+  }, audioReady);
 }
 
-function playCuteButtonClick() {
-  const audioContext = getForestAudioContext();
-  if (!audioContext) return;
-  [740, 988].forEach((frequency, index) => {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const start = audioContext.currentTime + index * 0.045;
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(frequency, start);
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(index === 0 ? 0.1 : 0.075, start + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.12);
-    oscillator.connect(gain).connect(audioContext.destination);
-    oscillator.start(start);
-    oscillator.stop(start + 0.13);
-  });
-}
-
-function playPrincessSparkle() {
-  const audioContext = getForestAudioContext();
-  if (!audioContext) return;
-  [784, 988, 1175, 1568].forEach((frequency, index) => {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const start = audioContext.currentTime + index * 0.075;
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(frequency, start);
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.09, start + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
-    oscillator.connect(gain).connect(audioContext.destination);
-    oscillator.start(start);
-    oscillator.stop(start + 0.33);
-  });
-}
-
-function playWrongAnswerAlarm() {
-  const audioContext = getForestAudioContext();
-  if (!audioContext) return;
-  [105, 112].forEach((frequency) => {
+function playMushroomPickup(audioReady) {
+  scheduleForestSound((audioContext) => {
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
     const start = audioContext.currentTime;
-    oscillator.type = 'sawtooth';
-    oscillator.frequency.setValueAtTime(frequency, start);
-    oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.72, start + 0.5);
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(640, start);
+    oscillator.frequency.exponentialRampToValueAtTime(980, start + 0.09);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.1, start + 0.025);
-    gain.gain.setValueAtTime(0.1, start + 0.32);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.58);
+    gain.gain.exponentialRampToValueAtTime(0.12, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
     oscillator.connect(gain).connect(audioContext.destination);
     oscillator.start(start);
-    oscillator.stop(start + 0.6);
-  });
+    oscillator.stop(start + 0.17);
+  }, audioReady);
+}
+
+function playCuteButtonClick(audioReady) {
+  scheduleForestSound((audioContext) => {
+    [740, 988].forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = audioContext.currentTime + index * 0.045;
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(index === 0 ? 0.1 : 0.075, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.12);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.13);
+    });
+  }, audioReady);
+}
+
+function playPrincessSparkle(audioReady) {
+  scheduleForestSound((audioContext) => {
+    [784, 988, 1175, 1568].forEach((frequency, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = audioContext.currentTime + index * 0.075;
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.09, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.33);
+    });
+  }, audioReady);
+}
+
+function playWrongAnswerAlarm(audioReady) {
+  scheduleForestSound((audioContext) => {
+    [105, 112].forEach((frequency) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = audioContext.currentTime;
+      oscillator.type = 'sawtooth';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.72, start + 0.5);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.1, start + 0.025);
+      gain.gain.setValueAtTime(0.1, start + 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.58);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.6);
+    });
+  }, audioReady);
 }
 
 function speakForestFeedback(text, pitch, rate) {
@@ -113,12 +139,14 @@ function speakForestFeedback(text, pitch, rate) {
 
 window.playForestKnock = playWoodenKnock;
 window.playMushroomPickup = playMushroomPickup;
+window.resumeForestAudioContext = resumeForestAudioContext;
 
 function playControlClick(event) {
   if (!(event.target instanceof Element)) return;
   const control = event.target.closest('button, a[href], summary, [role="button"], .quiz-option');
   if (!control || control.matches(':disabled, .forest-door, .mushroom')) return;
-  playCuteButtonClick();
+  const audioReady = resumeForestAudioContext();
+  playCuteButtonClick(audioReady);
 }
 
 document.addEventListener('pointerdown', playControlClick, true);
@@ -740,6 +768,7 @@ if (forestContext) {
     if (event.target instanceof Element && event.target.closest('a, button, input, select, textarea, .forest-score-widget, .forest-entry-hint')) return;
     const candidate = getMushroomCandidateAt(event.clientX, event.clientY, performance.now());
     if (!candidate) return;
+    resumeForestAudioContext();
     event.preventDefault();
     startMushroomHarvest(candidate, performance.now());
   }
@@ -1615,7 +1644,8 @@ if (forestContext) {
     document.addEventListener('pointerdown', handleMushroomPointer);
     doorButton.addEventListener('click', () => {
       if (gateState !== 'closed') return;
-      playWoodenKnock();
+      const audioReady = resumeForestAudioContext();
+      playWoodenKnock(audioReady);
       if (activeHarvest) activeHarvest.mushroom.selected = false;
       activeHarvest = null;
       gateState = 'knocking';
@@ -1740,6 +1770,7 @@ if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizAlert && quizP
   });
 
   quizAction.addEventListener('click', () => {
+    const audioReady = resumeForestAudioContext();
     if (!answered) {
       const selected = quizAnswers.querySelector('input:checked');
       if (!(selected instanceof HTMLInputElement)) return;
@@ -1759,7 +1790,7 @@ if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizAlert && quizP
       if (isCorrect) {
         speakForestFeedback('Yay!', 1.75, 1.05);
       } else {
-        playWrongAnswerAlarm();
+        playWrongAnswerAlarm(audioReady);
         speakForestFeedback('Daaang!', 0.65, 0.75);
         quizAlert.hidden = false;
         quizFeedback.classList.add('is-wrong');
@@ -1800,7 +1831,7 @@ if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizAlert && quizP
     if (moreThanThreeIncorrect) {
       speakForestFeedback('Congrats, you were horrible!', 1.2, 0.95);
     } else {
-      playPrincessSparkle();
+      playPrincessSparkle(audioReady);
       speakForestFeedback('Congratulations!', 1.65, 0.95);
     }
     quizRestart.focus();

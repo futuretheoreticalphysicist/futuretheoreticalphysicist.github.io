@@ -33,7 +33,10 @@ if (patch && scoreDisplay && timeDisplay && overlay && startButton && overlayTit
     mushroom.innerHTML = mushroomArt;
     mushroom.addEventListener('click', () => {
       if (!active || mushroom.classList.contains('collected')) return;
-      if (typeof window.playMushroomPickup === 'function') window.playMushroomPickup();
+      const audioReady = typeof window.resumeForestAudioContext === 'function'
+        ? window.resumeForestAudioContext()
+        : null;
+      if (typeof window.playMushroomPickup === 'function') window.playMushroomPickup(audioReady);
       score += 1;
       scoreDisplay.textContent = String(score).padStart(2, '0');
       gameStatus.textContent = score === 1 ? 'A spore found. Keep wandering.' : `${score} spores gathered. The forest is glowing.`;
@@ -74,5 +77,8 @@ if (patch && scoreDisplay && timeDisplay && overlay && startButton && overlayTit
     }, 1000);
   }
 
-  startButton.addEventListener('click', startGame);
+  startButton.addEventListener('click', () => {
+    if (typeof window.resumeForestAudioContext === 'function') window.resumeForestAudioContext();
+    startGame();
+  });
 }
