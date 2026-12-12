@@ -1,6 +1,131 @@
 const navigationToggle = document.querySelector('.nav-toggle');
 const navigationLinks = document.querySelector('.nav-links');
 
+function getForestAudioContext() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return null;
+  if (!window.forestAudioContext) window.forestAudioContext = new AudioContextClass();
+  if (window.forestAudioContext.state === 'suspended') window.forestAudioContext.resume();
+  return window.forestAudioContext;
+}
+
+function playWoodenKnock() {
+  const audioContext = getForestAudioContext();
+  if (!audioContext) return;
+  [0, 0.15, 0.32].forEach((delay, index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const start = audioContext.currentTime + delay;
+    oscillator.type = 'triangle';
+    oscillator.frequency.setValueAtTime(index === 2 ? 130 : 150, start);
+    oscillator.frequency.exponentialRampToValueAtTime(72, start + 0.09);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.16, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.1);
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.11);
+  });
+}
+
+function playMushroomPickup() {
+  const audioContext = getForestAudioContext();
+  if (!audioContext) return;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const start = audioContext.currentTime;
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(640, start);
+  oscillator.frequency.exponentialRampToValueAtTime(980, start + 0.09);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.12, start + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+  oscillator.connect(gain).connect(audioContext.destination);
+  oscillator.start(start);
+  oscillator.stop(start + 0.17);
+}
+
+function playCuteButtonClick() {
+  const audioContext = getForestAudioContext();
+  if (!audioContext) return;
+  [740, 988].forEach((frequency, index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const start = audioContext.currentTime + index * 0.045;
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(index === 0 ? 0.1 : 0.075, start + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.12);
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.13);
+  });
+}
+
+function playPrincessSparkle() {
+  const audioContext = getForestAudioContext();
+  if (!audioContext) return;
+  [784, 988, 1175, 1568].forEach((frequency, index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const start = audioContext.currentTime + index * 0.075;
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.09, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.32);
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.33);
+  });
+}
+
+function playWrongAnswerAlarm() {
+  const audioContext = getForestAudioContext();
+  if (!audioContext) return;
+  [105, 112].forEach((frequency) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const start = audioContext.currentTime;
+    oscillator.type = 'sawtooth';
+    oscillator.frequency.setValueAtTime(frequency, start);
+    oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.72, start + 0.5);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.1, start + 0.025);
+    gain.gain.setValueAtTime(0.1, start + 0.32);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.58);
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.6);
+  });
+}
+
+function speakForestFeedback(text, pitch, rate) {
+  if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+  window.speechSynthesis.cancel();
+  const utterance = new window.SpeechSynthesisUtterance(text);
+  utterance.pitch = pitch;
+  utterance.rate = rate;
+  utterance.volume = 0.55;
+  window.speechSynthesis.speak(utterance);
+}
+
+window.playForestKnock = playWoodenKnock;
+window.playMushroomPickup = playMushroomPickup;
+
+function playControlClick(event) {
+  if (!(event.target instanceof Element)) return;
+  const control = event.target.closest('button, a[href], summary, [role="button"], .quiz-option');
+  if (!control || control.matches(':disabled, .forest-door, .mushroom')) return;
+  playCuteButtonClick();
+}
+
+document.addEventListener('pointerdown', playControlClick, true);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === ' ') playControlClick(event);
+}, true);
+
 const forestCanvas = document.createElement('canvas');
 forestCanvas.id = 'forest-background';
 forestCanvas.setAttribute('aria-hidden', 'true');
@@ -479,6 +604,7 @@ if (forestContext) {
   }
 
   function announceHarvest(harvest) {
+    playMushroomPickup();
     const scoreText = harvest.points > 0 ? `+${harvest.points}` : String(harvest.points);
     gamePopups.push({
       x: harvest.x,
@@ -1278,6 +1404,7 @@ if (forestContext) {
       walkerDirection = 1;
       if (time - gateStarted >= (reducedMotion.matches ? 1 : 1050)) {
         gateState = 'open';
+        playPrincessSparkle();
         document.body.classList.add('forest-gate-open');
         document.documentElement.classList.remove('forest-gate-closed');
         document.documentElement.style.overflow = '';
@@ -1488,6 +1615,7 @@ if (forestContext) {
     document.addEventListener('pointerdown', handleMushroomPointer);
     doorButton.addEventListener('click', () => {
       if (gateState !== 'closed') return;
+      playWoodenKnock();
       if (activeHarvest) activeHarvest.mushroom.selected = false;
       activeHarvest = null;
       gateState = 'knocking';
@@ -1536,6 +1664,7 @@ const quizPanel = document.querySelector('#quiz-panel');
 const quizPrompt = document.querySelector('#quiz-prompt');
 const quizAnswers = document.querySelector('#quiz-answers');
 const quizFeedback = document.querySelector('#quiz-feedback');
+const quizAlert = document.querySelector('#quiz-alert');
 const quizProgress = document.querySelector('#quiz-progress');
 const quizProgressLabel = document.querySelector('#quiz-progress-label');
 const quizScore = document.querySelector('#quiz-score');
@@ -1545,19 +1674,24 @@ const quizResultTitle = document.querySelector('#quiz-result-title');
 const quizResultCopy = document.querySelector('#quiz-result-copy');
 const quizRestart = document.querySelector('#quiz-restart');
 
-if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizProgress instanceof HTMLProgressElement &&
+if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizAlert && quizProgress instanceof HTMLProgressElement &&
     quizProgressLabel && quizScore && quizAction instanceof HTMLButtonElement && quizResult &&
     quizResultTitle && quizResultCopy && quizRestart instanceof HTMLButtonElement) {
   const questions = [
     {
-      prompt: 'What is Chichak studying in the first year?',
-      answers: ['Physics', 'Electrical and Electronics Engineering', 'Architecture', 'Literature'],
-      correct: 1
-    },
-    {
       prompt: 'What was Chichak’s state exam score?',
       answers: ['639.1', '603.9', '693.1', '631.9'],
       correct: 0
+    },
+    {
+      prompt: 'Which subject did Chichak love and compete in Olympiads for, reaching the finals?',
+      answers: ['Physics', 'Math', 'Informatics', 'Biology'],
+      correct: 3
+    },
+    {
+      prompt: 'Which subject did Chichak study last month and get a full score in?',
+      answers: ['Math', 'Physics', 'Chemistry', 'Literature'],
+      correct: 2
     },
     {
       prompt: 'Which creative activity has Chichak loved since childhood?',
@@ -1590,9 +1724,12 @@ if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizProgress insta
       quizAnswers.append(label);
     });
     quizFeedback.textContent = '';
+    quizFeedback.className = 'quiz-feedback';
+    quizAlert.hidden = true;
     quizAction.disabled = true;
     quizAction.textContent = 'Check answer';
     quizProgressLabel.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+    quizProgress.max = questions.length;
     quizProgress.value = questionIndex;
     quizProgress.textContent = `${questionIndex} of ${questions.length} questions answered`;
     answered = false;
@@ -1619,13 +1756,22 @@ if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizProgress insta
       });
       const selectedOption = selected.closest('.quiz-option');
       if (selectedOption) selectedOption.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
-      if (!isCorrect) {
+      if (isCorrect) {
+        speakForestFeedback('Yay!', 1.75, 1.05);
+      } else {
+        playWrongAnswerAlarm();
+        speakForestFeedback('Daaang!', 0.65, 0.75);
+        quizAlert.hidden = false;
+        quizFeedback.classList.add('is-wrong');
         const correctOption = quizAnswers.querySelectorAll('.quiz-option')[question.correct];
-        if (correctOption) correctOption.classList.add('is-correct');
+        if (correctOption) correctOption.classList.add('is-answer-key');
       }
-      quizFeedback.textContent = isCorrect
-        ? 'That’s right!'
-        : `Not quite — the answer is “${question.answers[question.correct]}.”`;
+      if (isCorrect) {
+        quizFeedback.classList.add('is-right');
+        quizFeedback.textContent = 'That’s right!';
+      } else {
+        quizFeedback.textContent = `Not quite — the answer is “${question.answers[question.correct]}.”`;
+      }
       quizAction.textContent = questionIndex === questions.length - 1
         ? 'See my score'
         : 'Next question';
@@ -1644,10 +1790,19 @@ if (quizPanel && quizPrompt && quizAnswers && quizFeedback && quizProgress insta
     quizProgress.value = questions.length;
     quizProgress.textContent = `${questions.length} of ${questions.length} questions answered`;
     quizProgressLabel.textContent = 'Quiz complete!';
-    quizResultTitle.textContent = correctAnswers === questions.length
-      ? 'A perfect score!'
-      : 'Thanks for playing!';
+    const moreThanThreeIncorrect = questions.length - correctAnswers > 3;
+    quizResultTitle.textContent = moreThanThreeIncorrect
+      ? 'CONGRATZ U WERE HORRIBLE :333'
+      : correctAnswers === questions.length
+        ? 'A perfect score!'
+        : 'Thanks for playing!';
     quizResultCopy.textContent = `You got ${correctAnswers} out of ${questions.length} correct. Thanks for getting to know me — there’s always more to discover about physics, drawing, and everything in between.`;
+    if (moreThanThreeIncorrect) {
+      speakForestFeedback('Congrats, you were horrible!', 1.2, 0.95);
+    } else {
+      playPrincessSparkle();
+      speakForestFeedback('Congratulations!', 1.65, 0.95);
+    }
     quizRestart.focus();
   });
 
